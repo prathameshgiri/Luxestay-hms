@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuxeStay — Admin Panel</title>
+    <meta name="description" content="LuxeStay Hotel Management System — Admin Control Panel" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+
+    <!-- ══════════════════ LOGIN SCREEN ══════════════════ -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-bg">
+            <div class="login-particles" id="loginParticles"></div>
+        </div>
+        <div class="login-card">
+            <div class="login-logo">
+                <span class="logo-icon">✦</span>
+                <span>LuxeStay</span>
+            </div>
+            <div class="login-badge">🛠 Admin Panel</div>
+            <h1 class="login-title">Welcome Back, Admin</h1>
+            <p class="login-sub">Sign in to access the management dashboard</p>
+
+            <form id="adminLoginForm" onsubmit="adminLogin(event)">
+                <div class="form-group">
+                    <label>Admin Email</label>
+                    <input type="email" id="adEmail" placeholder="poonam@admin.com" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="pw-wrap">
+                        <input type="password" id="adPassword" placeholder="••••••••" required />
+                        <button type="button" class="pw-toggle" onclick="togglePw('adPassword',this)">👁</button>
+                    </div>
+                </div>
+                <div class="demo-creds">
+                    Demo: <strong>poonam@admin.com</strong> / <strong>1234</strong>
+                </div>
+                <button type="submit" class="btn-login" id="loginBtn">Sign In →</button>
+                <div id="loginMsg" class="form-feedback"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ══════════════════ ADMIN APP ══════════════════ -->
+    <div id="adminApp" class="admin-app hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon">✦</span>
+                <span>LuxeStay</span>
+            </div>
+            <div class="sidebar-admin-info" id="sidebarAdminInfo"></div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-group-label">MAIN</div>
+                <button class="snav-btn active" data-tab="dashboard" onclick="switchTab('dashboard',this)">
+                    <span class="snav-icon">📊</span> Dashboard
+                </button>
+                <button class="snav-btn" data-tab="bookings" onclick="switchTab('bookings',this)">
+                    <span class="snav-icon">📅</span> Bookings
+                    <span class="nav-badge" id="pendingBadge"></span>
+                </button>
+                <button class="snav-btn" data-tab="rooms" onclick="switchTab('rooms',this)">
+                    <span class="snav-icon">🛏</span> Rooms
+                </button>
+                <div class="nav-group-label">MANAGEMENT</div>
+                <button class="snav-btn" data-tab="guests" onclick="switchTab('guests',this)">
+                    <span class="snav-icon">👥</span> Guests
+                </button>
+                <button class="snav-btn" data-tab="messages" onclick="switchTab('messages',this)">
+                    <span class="snav-icon">💬</span> Messages
+                    <span class="nav-badge msg-badge" id="msgBadge"></span>
+                </button>
+                <div class="nav-group-label">ACCOUNT</div>
+                <button class="snav-btn logout-btn" onclick="adminLogout()">
+                    <span class="snav-icon">🚪</span> Logout
+                </button>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+                </div>
+                <div class="topbar-right">
+                    <div class="realtime-badge">
+                        <span class="rt-dot"></span> Live Updates
+                    </div>
+                    <div class="topbar-time" id="topbarTime"></div>
+                    <div class="topbar-admin" id="topbarAdmin"></div>
+                </div>
+            </header>
+
+            <!-- TABS -->
+
+            <!-- ── DASHBOARD TAB ── -->
+            <div class="tab-content active" id="tab-dashboard">
+                <div class="tab-header">
+                    <h2>Dashboard Overview</h2>
+                    <p>Real-time analytics and hotel performance</p>
+                </div>
+                <!-- Stats Cards -->
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card loading">
+                        <div class="sc-skeleton"></div>
+                    </div>
+                    <div class="stat-card loading">
+                        <div class="sc-skeleton"></div>
+                    </div>
+                    <div class="stat-card loading">
+                        <div class="sc-skeleton"></div>
+                    </div>
+                    <div class="stat-card loading">
+                        <div class="sc-skeleton"></div>
+                    </div>
+                    <div class="stat-card loading">
+                        <div class="sc-skeleton"></div>
+                    </div>
+                    <div class="stat-card loading">
+                        <div class="sc-skeleton"></div>
+                    </div>
+                </div>
+                <!-- Recent Bookings -->
+                <div class="dashboard-panels">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Recent Bookings</h3>
+                            <button class="btn-sm-outline"
+                                onclick="switchTab('bookings',document.querySelector('[data-tab=bookings]'))">View All
+                                →</button>
+                        </div>
+                        <div id="recentBookings"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Recent Messages</h3>
+                            <button class="btn-sm-outline"
+                                onclick="switchTab('messages',document.querySelector('[data-tab=messages]'))">View All
+                                →</button>
+                        </div>
+                        <div id="recentMessages"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── BOOKINGS TAB ── -->
+            <div class="tab-content" id="tab-bookings">
+                <div class="tab-header">
+                    <h2>Booking Management</h2>
+                    <p>Review, approve, and manage all reservations</p>
+                </div>
+                <div class="filter-row">
+                    <button class="filter-btn active" onclick="filterBookings('all',this)">All</button>
+                    <button class="filter-btn" onclick="filterBookings('pending',this)">⏳ Pending</button>
+                    <button class="filter-btn" onclick="filterBookings('confirmed',this)">✅ Confirmed</button>
+                    <button class="filter-btn" onclick="filterBookings('completed',this)">🏁 Completed</button>
+                    <button class="filter-btn" onclick="filterBookings('cancelled',this)">❌ Cancelled</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table" id="bookingsTable">
+                        <thead>
+                            <tr>
+                                <th>Guest</th>
+                                <th>Room</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Nights</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ── ROOMS TAB ── -->
+            <div class="tab-content" id="tab-rooms">
+                <div class="tab-header">
+                    <div>
+                        <h2>Room Management</h2>
+                        <p>Add, edit, and manage hotel rooms</p>
+                    </div>
+                    <button class="btn-gold" onclick="openRoomModal()">+ Add Room</button>
+                </div>
+                <div class="rooms-admin-grid" id="roomsAdminGrid"></div>
+            </div>
+
+            <!-- ── GUESTS TAB ── -->
+            <div class="tab-content" id="tab-guests">
+                <div class="tab-header">
+                    <h2>Guest Management</h2>
+                    <p>View registered guests and their booking history</p>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Bookings</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guestsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ── MESSAGES TAB ── -->
+            <div class="tab-content" id="tab-messages">
+                <div class="tab-header">
+                    <h2>Message Management</h2>
+                    <p>View and reply to guest enquiries</p>
+                </div>
+                <div id="messagesList" class="messages-list"></div>
+            </div>
+
+        </div><!-- /main-content -->
+    </div><!-- /adminApp -->
+
+    <!-- ══════════════════ MODALS ══════════════════ -->
+    <!-- Add/Edit Room Modal -->
+    <div class="modal-overlay" id="roomModal">
+        <div class="modal admin-modal">
+            <div class="modal-header">
+                <h3 id="roomModalTitle">Add New Room</h3>
+                <button class="modal-close" onclick="closeAdminModal('roomModal')">✕</button>
+            </div>
+            <form id="roomForm" onsubmit="saveRoom(event)">
+                <input type="hidden" id="rf-id" />
+                <div class="form-row">
+                    <div class="form-group"><label>Room Type</label>
+                        <select id="rf-type" required>
+                            <option value="Standard Room">Standard Room</option>
+                            <option value="Deluxe Room">Deluxe Room</option>
+                            <option value="Suite Room">Suite Room</option>
+                            <option value="Family Room">Family Room</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Room Number</label>
+                        <input type="text" id="rf-number" placeholder="101" required />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Price per Night (₹)</label>
+                        <input type="number" id="rf-price" placeholder="5000" required min="500" />
+                    </div>
+                    <div class="form-group"><label>Capacity</label>
+                        <input type="number" id="rf-capacity" placeholder="2" required min="1" max="10" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Floor</label>
+                        <input type="number" id="rf-floor" placeholder="1" min="1" />
+                    </div>
+                    <div class="form-group"><label>Room Size</label>
+                        <input type="text" id="rf-size" placeholder="35 sqm" />
+                    </div>
+                </div>
+                <div class="form-group"><label>Bed Type</label>
+                    <input type="text" id="rf-bed" placeholder="King Bed" />
+                </div>
+                <div class="form-group"><label>Status</label>
+                    <select id="rf-status">
+                        <option value="available">Available</option>
+                        <option value="occupied">Occupied</option>
+                        <option value="maintenance">Maintenance</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Image URL</label>
+                    <input type="url" id="rf-image" placeholder="https://images.unsplash.com/..." />
+                </div>
+                <div class="form-group"><label>Description</label>
+                    <textarea id="rf-desc" rows="3" placeholder="Room description..."></textarea>
+                </div>
+                <div class="form-group"><label>Amenities (comma separated)</label>
+                    <input type="text" id="rf-amenities" placeholder="Free WiFi, Air Conditioning, Smart TV" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" onclick="closeAdminModal('roomModal')">Cancel</button>
+                    <button type="submit" class="btn-gold" id="saveRoomBtn">Save Room</button>
+                </div>
+                <div id="roomFormMsg" class="form-feedback"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Message Reply Modal -->
+    <div class="modal-overlay" id="replyModal">
+        <div class="modal admin-modal">
+            <div class="modal-header">
+                <h3>Reply to Message</h3>
+                <button class="modal-close" onclick="closeAdminModal('replyModal')">✕</button>
+            </div>
+            <div id="replyMsgDetail"></div>
+            <div class="form-group">
+                <label>Your Reply</label>
+                <textarea id="replyText" rows="4" placeholder="Type your reply here..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" onclick="closeAdminModal('replyModal')">Cancel</button>
+                <button class="btn-gold" onclick="sendReply()">Send Reply</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer id="hotel-footer" style="display:none">
+        © 2026 Poonam Ganachari. All Rights Reserved.
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

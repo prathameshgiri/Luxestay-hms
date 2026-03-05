@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuxeStay Hotel — Experience Luxury & Comfort</title>
+    <meta name="description"
+        content="LuxeStay Hotel Management System — Book premium rooms, explore luxury amenities and experience world-class hospitality." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ══════════════════ NAVBAR ══════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" onclick="showSection('home')">
+                <span class="logo-icon">✦</span>
+                <span>LuxeStay</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showSection('home')" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#" onclick="showSection('rooms')" class="nav-link" data-section="rooms">Rooms</a></li>
+                <li><a href="#" onclick="showSection('services')" class="nav-link" data-section="services">Services</a>
+                </li>
+                <li><a href="#" onclick="showSection('gallery')" class="nav-link" data-section="gallery">Gallery</a>
+                </li>
+                <li><a href="#" onclick="showSection('contact')" class="nav-link" data-section="contact">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-actions" id="navActions">
+                <button class="btn-outline" onclick="openModal('loginModal')">Sign In</button>
+                <button class="btn-gold" onclick="openModal('registerModal')">Register</button>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ══════════════════ HOME SECTION ══════════════════ -->
+    <section class="section active" id="section-home">
+
+        <!-- HERO -->
+        <div class="hero" id="home">
+            <div class="hero-particles" id="particles"></div>
+            <div class="hero-content">
+                <div class="hero-badge">⭐ #1 Luxury Hotel in the City</div>
+                <h1 class="hero-title">Experience Luxury &amp;<br /><span class="gold-text">Comfort Like Never
+                        Before</span></h1>
+                <p class="hero-sub">Indulge in world-class hospitality with breathtaking views, premium suites, and
+                    personalized service crafted for your perfect stay.</p>
+                <div class="hero-actions">
+                    <button class="btn-hero-gold" onclick="showSection('rooms')">Book a Room</button>
+                    <button class="btn-hero-outline"
+                        onclick="document.getElementById('roomsPreview').scrollIntoView({behavior:'smooth'})">Explore
+                        Rooms</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat"><span class="stat-num">500+</span><span class="stat-label">Happy
+                            Guests</span></div>
+                    <div class="hero-stat-div"></div>
+                    <div class="hero-stat"><span class="stat-num">50+</span><span class="stat-label">Luxury Rooms</span>
+                    </div>
+                    <div class="hero-stat-div"></div>
+                    <div class="hero-stat"><span class="stat-num">15+</span><span class="stat-label">Awards Won</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrap">
+                <div class="hero-card floating">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80"
+                        alt="Luxury Hotel Room" class="hero-img" />
+                    <div class="hero-card-badge">
+                        <span class="badge-dot"></span>
+                        <span>Available Now</span>
+                    </div>
+                </div>
+                <div class="hero-mini-card hc1">
+                    <div class="mc-icon">🏆</div>
+                    <div>
+                        <div class="mc-title">5-Star Luxury</div>
+                        <div class="mc-sub">Premium Experience</div>
+                    </div>
+                </div>
+                <div class="hero-mini-card hc2">
+                    <div class="mc-icon">🍽️</div>
+                    <div>
+                        <div class="mc-title">Fine Dining</div>
+                        <div class="mc-sub">World Cuisine</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK BOOKING BAR -->
+        <div class="quick-book" id="quickBook">
+            <div class="qb-inner">
+                <div class="qb-field">
+                    <label>Check In</label>
+                    <input type="date" id="qbCheckIn" />
+                </div>
+                <div class="qb-divider"></div>
+                <div class="qb-field">
+                    <label>Check Out</label>
+                    <input type="date" id="qbCheckOut" />
+                </div>
+                <div class="qb-divider"></div>
+                <div class="qb-field">
+                    <label>Guests</label>
+                    <select id="qbGuests">
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5+ Guests</option>
+                    </select>
+                </div>
+                <button class="btn-gold qb-btn" onclick="quickSearch()">Search Rooms</button>
+            </div>
+        </div>
+
+        <!-- ROOMS PREVIEW -->
+        <div class="section-block" id="roomsPreview">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">Our Collection</p>
+                    <h2 class="section-title">Exquisite Rooms &amp; Suites</h2>
+                    <p class="section-desc">Each room is thoughtfully designed to offer unparalleled comfort, modern
+                        elegance, and world-class amenities.</p>
+                </div>
+                <div class="rooms-grid" id="homeRoomsGrid">
+                    <div class="room-card-skeleton"></div>
+                    <div class="room-card-skeleton"></div>
+                    <div class="room-card-skeleton"></div>
+                    <div class="room-card-skeleton"></div>
+                </div>
+                <div class="center-btn">
+                    <button class="btn-outline-gold" onclick="showSection('rooms')">View All Rooms →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="section-block services-block" id="services-anchor">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">What We Offer</p>
+                    <h2 class="section-title">World-Class Services</h2>
+                    <p class="section-desc">Immerse yourself in a world of indulgence with our carefully curated
+                        services designed for the discerning traveler.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card" data-aos="fade-up">
+                        <div class="service-icon">🍽️</div>
+                        <h3>Fine Dining</h3>
+                        <p>Savor exquisite cuisine from our award-winning chefs across multiple restaurants with world
+                            flavors.</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-up">
+                        <div class="service-icon">🛎️</div>
+                        <h3>Room Service</h3>
+                        <p>24/7 personalized room service delivering gourmet meals and beverages straight to your
+                            sanctuary.</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-up">
+                        <div class="service-icon">💆</div>
+                        <h3>Luxury Spa</h3>
+                        <p>Rejuvenate your body and mind with holistic treatments and therapies at our world-renowned
+                            spa.</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-up">
+                        <div class="service-icon">🏊</div>
+                        <h3>Infinity Pool</h3>
+                        <p>Swim in our stunning rooftop infinity pool offering panoramic city views and serene
+                            relaxation.</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-up">
+                        <div class="service-icon">🏋️</div>
+                        <h3>Fitness Center</h3>
+                        <p>State-of-the-art gymnasium equipped with the latest fitness technology and personal trainers.
+                        </p>
+                    </div>
+                    <div class="service-card" data-aos="fade-up">
+                        <div class="service-icon">✈️</div>
+                        <h3>Airport Transfer</h3>
+                        <p>Complimentary luxury airport transfers with professional chauffeurs available round the
+                            clock.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTIMONIALS -->
+        <div class="section-block testimonials-block">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">Guest Reviews</p>
+                    <h2 class="section-title">What Our Guests Say</h2>
+                </div>
+                <div class="testimonials-slider" id="testimonialsSlider">
+                    <!-- Dynamically loaded -->
+                </div>
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+        </div>
+
+        <!-- GALLERY -->
+        <div class="section-block gallery-block" id="gallery-anchor">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">Visual Journey</p>
+                    <h2 class="section-title">Hotel Gallery</h2>
+                    <p class="section-desc">A glimpse into the world of timeless luxury and unforgettable experiences.
+                    </p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item large"><img
+                            src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80"
+                            alt="Hotel Exterior" /></div>
+                    <div class="gallery-item"><img
+                            src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80"
+                            alt="Room Interior" /></div>
+                    <div class="gallery-item"><img
+                            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80"
+                            alt="Restaurant" /></div>
+                    <div class="gallery-item"><img
+                            src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80"
+                            alt="Swimming Pool" /></div>
+                    <div class="gallery-item large"><img
+                            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80" alt="Spa" />
+                    </div>
+                    <div class="gallery-item"><img
+                            src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=600&q=80" alt="Lounge" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ══════════════════ ROOMS SECTION ══════════════════ -->
+    <section class="section" id="section-rooms">
+        <div class="page-hero rooms-hero">
+            <div class="page-hero-content">
+                <h1>Rooms &amp; Suites</h1>
+                <p>Choose from our collection of meticulously curated accommodations</p>
+            </div>
+        </div>
+        <div class="container rooms-page-container">
+            <!-- Filters -->
+            <div class="rooms-filter-bar">
+                <button class="filter-btn active" data-type="all" onclick="filterRooms('all', this)">All Rooms</button>
+                <button class="filter-btn" data-type="Standard Room"
+                    onclick="filterRooms('Standard Room', this)">Standard</button>
+                <button class="filter-btn" data-type="Deluxe Room"
+                    onclick="filterRooms('Deluxe Room', this)">Deluxe</button>
+                <button class="filter-btn" data-type="Suite Room"
+                    onclick="filterRooms('Suite Room', this)">Suite</button>
+                <button class="filter-btn" data-type="Family Room"
+                    onclick="filterRooms('Family Room', this)">Family</button>
+            </div>
+            <div class="rooms-grid full-grid" id="allRoomsGrid">
+                <div class="room-card-skeleton"></div>
+                <div class="room-card-skeleton"></div>
+                <div class="room-card-skeleton"></div>
+                <div class="room-card-skeleton"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════ SERVICES SECTION ══════════════════ -->
+    <section class="section" id="section-services">
+        <div class="page-hero services-hero">
+            <div class="page-hero-content">
+                <h1>Our Services</h1>
+                <p>Indulge in our wide range of world-class hotel services</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="services-full-grid">
+                <div class="sf-card">
+                    <div class="sf-icon">🍽️</div>
+                    <h3>Fine Dining</h3>
+                    <p>Award-winning restaurants serving international and local cuisine prepared by master chefs.</p>
+                    <ul>
+                        <li>Breakfast 7AM–11AM</li>
+                        <li>Lunch 12PM–3PM</li>
+                        <li>Dinner 7PM–11PM</li>
+                    </ul>
+                </div>
+                <div class="sf-card">
+                    <div class="sf-icon">🛎️</div>
+                    <h3>Room Service</h3>
+                    <p>Round-the-clock room service ensuring your every need is met with a personal touch.</p>
+                    <ul>
+                        <li>24/7 Availability</li>
+                        <li>Gourmet Menu</li>
+                        <li>30-min Delivery</li>
+                    </ul>
+                </div>
+                <div class="sf-card">
+                    <div class="sf-icon">💆</div>
+                    <h3>Luxury Spa</h3>
+                    <p>Holistic treatments, signature massages, and wellness therapies for total rejuvenation.</p>
+                    <ul>
+                        <li>Open Daily 9AM–9PM</li>
+                        <li>20+ Treatments</li>
+                        <li>Expert Therapists</li>
+                    </ul>
+                </div>
+                <div class="sf-card">
+                    <div class="sf-icon">🏊</div>
+                    <h3>Infinity Pool</h3>
+                    <p>Breathtaking rooftop infinity pool with panoramic city views and dedicated poolside service.</p>
+                    <ul>
+                        <li>Rooftop Location</li>
+                        <li>Poolside Bar</li>
+                        <li>Open 6AM–10PM</li>
+                    </ul>
+                </div>
+                <div class="sf-card">
+                    <div class="sf-icon">🏋️</div>
+                    <h3>Fitness Center</h3>
+                    <p>Modern gym with the latest equipment, personal trainers, and yoga/meditation sessions.</p>
+                    <ul>
+                        <li>Open 24 Hours</li>
+                        <li>Personal Trainers</li>
+                        <li>Yoga Classes</li>
+                    </ul>
+                </div>
+                <div class="sf-card">
+                    <div class="sf-icon">✈️</div>
+                    <h3>Airport Transfer</h3>
+                    <p>Complimentary luxury transfers with professional chauffeurs in premium vehicles.</p>
+                    <ul>
+                        <li>Available 24/7</li>
+                        <li>Luxury Vehicles</li>
+                        <li>Flight Tracking</li>
+                    </ul>
+                </div>
+                <div class="sf-card">
+                    <div class="sf-icon">🎭</div>
+                    <h3>Events &amp; Banquets</h3>
+                    <p>Elegant event spaces for weddings, conferences, and private gatherings of all scales.</p>
+                    <ul>
+                        <li>500 Guest Capacity</li>
+                        <li>AV Equipment</li>
+                        <li>Catering Service</li>
+                    </ul>
+                </div>
+                <div class="sf-card">
+                    <div class="sf-icon">🧺</div>
+                    <h3>Laundry &amp; Dry Clean</h3>
+                    <p>Premium laundry, dry cleaning, and pressing services with same-day delivery options.</p>
+                    <ul>
+                        <li>Same-Day Service</li>
+                        <li>Premium Care</li>
+                        <li>In-Room Pickup</li>
+                    </ul>
+                </div>
+                <div class="sf-card">
+                    <div class="sf-icon">📚</div>
+                    <h3>Concierge Service</h3>
+                    <p>Expert concierge team to assist with sightseeing, reservations, and special arrangements.</p>
+                    <ul>
+                        <li>24/7 Assistance</li>
+                        <li>Local Expertise</li>
+                        <li>Ticket Booking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════ GALLERY SECTION ══════════════════ -->
+    <section class="section" id="section-gallery">
+        <div class="page-hero gallery-hero">
+            <div class="page-hero-content">
+                <h1>Hotel Gallery</h1>
+                <p>A visual journey through luxury and elegance</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="gallery-full-grid">
+                <div class="gf-item"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80"
+                        alt="Hotel Exterior" />
+                    <div class="gf-overlay"><span>Hotel Exterior</span></div>
+                </div>
+                <div class="gf-item"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80"
+                        alt="Standard Room" />
+                    <div class="gf-overlay"><span>Standard Room</span></div>
+                </div>
+                <div class="gf-item"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80"
+                        alt="Deluxe Room" />
+                    <div class="gf-overlay"><span>Deluxe Room</span></div>
+                </div>
+                <div class="gf-item"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80"
+                        alt="Suite Room" />
+                    <div class="gf-overlay"><span>Suite Room</span></div>
+                </div>
+                <div class="gf-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+                        alt="Restaurant" />
+                    <div class="gf-overlay"><span>Fine Dining</span></div>
+                </div>
+                <div class="gf-item"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
+                        alt="Pool" />
+                    <div class="gf-overlay"><span>Infinity Pool</span></div>
+                </div>
+                <div class="gf-item"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80"
+                        alt="Spa" />
+                    <div class="gf-overlay"><span>Luxury Spa</span></div>
+                </div>
+                <div class="gf-item"><img src="https://images.unsplash.com/photo-1603798125914-7b5d27789248?w=800&q=80"
+                        alt="Gym" />
+                    <div class="gf-overlay"><span>Fitness Center</span></div>
+                </div>
+                <div class="gf-item"><img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=800&q=80"
+                        alt="Lounge" />
+                    <div class="gf-overlay"><span>Lounge Bar</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════ CONTACT SECTION ══════════════════ -->
+    <section class="section" id="section-contact">
+
+        <!-- Hero Banner -->
+        <div class="page-hero contact-hero">
+            <div class="page-hero-content">
+                <div class="contact-hero-badge">✉️ We Respond Within 2 Hours</div>
+                <h1>Get In Touch</h1>
+                <p>We're always here to help — reach out and let us make your stay extraordinary.</p>
+            </div>
+        </div>
+
+        <!-- Info Cards Row -->
+        <div class="contact-info-strip">
+            <div class="container">
+                <div class="cis-grid">
+                    <div class="cis-card">
+                        <div class="cis-icon-wrap">📍</div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>42 Luxury Boulevard, Indiranagar<br />Bangalore – 560038, Karnataka</p>
+                        </div>
+                    </div>
+                    <div class="cis-card">
+                        <div class="cis-icon-wrap">📞</div>
+                        <div>
+                            <h4>Phone / WhatsApp</h4>
+                            <p>+91 80 4567 8900<br />+91 98765 00000</p>
+                        </div>
+                    </div>
+                    <div class="cis-card">
+                        <div class="cis-icon-wrap">✉️</div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>info@luxestay.com<br />reservations@luxestay.com</p>
+                        </div>
+                    </div>
+                    <div class="cis-card">
+                        <div class="cis-icon-wrap">🕐</div>
+                        <div>
+                            <h4>Front Desk Hours</h4>
+                            <p>Open 24 Hours, 7 Days<br />Always Here For You</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Contact Grid -->
+        <div class="container contact-main-wrap">
+            <div class="contact-main-grid">
+
+                <!-- LEFT: Form -->
+                <div class="contact-form-col">
+                    <div class="contact-form-wrap">
+                        <div class="cfm-header">
+                            <div class="cfm-icon">💬</div>
+                            <div>
+                                <h2>Send Us a Message</h2>
+                                <p>We'll get back to you within 2 hours</p>
+                            </div>
+                        </div>
+                        <form class="contact-form" id="contactForm" onsubmit="submitContact(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Your Full Name</label>
+                                    <input type="text" id="cName" placeholder="Poonam Ganachari" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="cEmail" placeholder="you@example.com" required />
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="cPhone" placeholder="+91 98765 43210" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Subject</label>
+                                    <select id="cSubject">
+                                        <option value="Room Booking Enquiry">Room Booking Enquiry</option>
+                                        <option value="Room Availability Query">Room Availability Query</option>
+                                        <option value="Special Request">Special Request</option>
+                                        <option value="Feedback & Complaint">Feedback &amp; Complaint</option>
+                                        <option value="Event & Banquet">Event &amp; Banquet</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Your Message</label>
+                                <textarea id="cMessage" rows="5" placeholder="Tell us how we can help you..."
+                                    required></textarea>
+                            </div>
+                            <!-- Real-time char counter -->
+                            <div class="char-counter" id="charCounter">0 / 500 characters</div>
+                            <button type="submit" class="btn-gold full-btn contact-send-btn" id="contactSubmitBtn">
+                                <span class="send-icon">✈️</span> Send Message
+                            </button>
+                            <div id="contactFormMsg" class="form-feedback"></div>
+                        </form>
+                    </div>
+
+                    <!-- Social / Quick Links -->
+                    <div class="contact-social-row">
+                        <span>Connect with us:</span>
+                        <div class="contact-socials">
+                            <a href="#" class="cs-link fb">📘 Facebook</a>
+                            <a href="#" class="cs-link ig">📸 Instagram</a>
+                            <a href="#" class="cs-link wa">📱 WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Map + FAQ -->
+                <div class="contact-right-col">
+
+                    <!-- Map Placeholder -->
+                    <div class="map-wrap">
+                        <div class="map-placeholder">
+                            <div class="map-pin-anim">
+                                <div class="map-pin">📍</div>
+                                <div class="map-pulse"></div>
+                            </div>
+                            <div class="map-label">
+                                <strong>LuxeStay Hotel</strong>
+                                <span>42 Luxury Boulevard, Indiranagar, Bangalore</span>
+                            </div>
+                            <a href="https://maps.google.com/?q=Indiranagar+Bangalore" target="_blank"
+                                class="map-open-btn">Open in Google Maps ↗</a>
+                        </div>
+                        <div class="map-details-row">
+                            <div class="mdr-item"><span>🚇</span> Metro: 5 min walk</div>
+                            <div class="mdr-item"><span>✈️</span> Airport: 45 min drive</div>
+                            <div class="mdr-item"><span>🅿️</span> Free Parking</div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Accordion -->
+                    <div class="faq-section">
+                        <h3 class="faq-title">Frequently Asked Questions</h3>
+                        <div class="faq-list" id="faqList">
+                            <div class="faq-item">
+                                <button class="faq-q" onclick="toggleFaq(this)">What is the check-in and check-out time?
+                                    <span class="faq-arrow">▼</span></button>
+                                <div class="faq-a">Check-in starts at <strong>2:00 PM</strong> and check-out is by
+                                    <strong>12:00 PM</strong>. Early check-in and late check-out can be arranged subject
+                                    to availability.
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <button class="faq-q" onclick="toggleFaq(this)">Is breakfast included in the room price?
+                                    <span class="faq-arrow">▼</span></button>
+                                <div class="faq-a">Breakfast is complimentary for Deluxe Rooms, Suite Rooms, and Family
+                                    Rooms. It can be added for Standard Rooms at ₹499 per person per day.</div>
+                            </div>
+                            <div class="faq-item">
+                                <button class="faq-q" onclick="toggleFaq(this)">Do you offer airport pickup service?
+                                    <span class="faq-arrow">▼</span></button>
+                                <div class="faq-a">Yes! We offer complimentary luxury airport transfers for Suite Room
+                                    guests. For other rooms, it's available at ₹1,200 per trip. Book 24 hours in
+                                    advance.</div>
+                            </div>
+                            <div class="faq-item">
+                                <button class="faq-q" onclick="toggleFaq(this)">Can I cancel or modify my booking? <span
+                                        class="faq-arrow">▼</span></button>
+                                <div class="faq-a">Pending bookings can be cancelled anytime from your Guest Dashboard.
+                                    For confirmed bookings, please contact us at least 24 hours before your check-in.
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <button class="faq-q" onclick="toggleFaq(this)">Is the hotel pet-friendly? <span
+                                        class="faq-arrow">▼</span></button>
+                                <div class="faq-a">We welcome small pets (under 10kg) in our Family Rooms with a nominal
+                                    pet-stay fee. Please inform us in advance so we can prepare accordingly.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Live Chat Button -->
+        <button class="live-chat-btn" onclick="showToast('Our chat agents are online! Call +91 80 4567 8900', 'info')"
+            title="Live Chat">
+            <span class="lc-dot"></span>
+            💬
+        </button>
+
+    </section>
+
+    <!-- ══════════════════ DASHBOARD SECTION ══════════════════ -->
+    <section class="section" id="section-dashboard">
+        <div class="dashboard-wrap">
+            <div class="dashboard-sidebar">
+                <div class="ds-user-info" id="dsUserInfo"></div>
+                <nav class="ds-nav">
+                    <button class="ds-nav-btn active" onclick="showDashTab('myBookings', this)" id="tab-myBookings">
+                        <span>📅</span> My Bookings
+                    </button>
+                    <button class="ds-nav-btn" onclick="showDashTab('bookRoom', this)" id="tab-bookRoom">
+                        <span>🛏️</span> Book a Room
+                    </button>
+                    <button class="ds-nav-btn" onclick="showDashTab('profile', this)" id="tab-profile">
+                        <span>👤</span> My Profile
+                    </button>
+                    <button class="ds-nav-btn logout-btn" onclick="logout()">
+                        <span>🚪</span> Logout
+                    </button>
+                </nav>
+            </div>
+            <div class="dashboard-content">
+                <!-- My Bookings Tab -->
+                <div class="dash-tab active" id="dash-myBookings">
+                    <div class="dash-header">
+                        <h2>My Bookings</h2>
+                        <p>Track and manage all your reservations</p>
+                    </div>
+                    <div id="bookingsList" class="bookings-list"></div>
+                </div>
+
+                <!-- Book Room Tab -->
+                <div class="dash-tab" id="dash-bookRoom">
+                    <div class="dash-header">
+                        <h2>Book a Room</h2>
+                        <p>Select a room and choose your dates</p>
+                    </div>
+                    <div class="book-room-form-wrap">
+                        <div class="book-room-selector" id="bookRoomSelector"></div>
+                        <form class="booking-form" id="bookingForm" onsubmit="submitBooking(event)">
+                            <div class="form-group">
+                                <label>Selected Room</label>
+                                <select id="bf-room" required onchange="updateBookingPreview()">
+                                    <option value="">— Select a Room —</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Check-In Date</label>
+                                    <input type="date" id="bf-checkin" required onchange="updateBookingPreview()" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Check-Out Date</label>
+                                    <input type="date" id="bf-checkout" required onchange="updateBookingPreview()" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Number of Guests</label>
+                                <select id="bf-guests" required>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2" selected>2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Special Requests (Optional)</label>
+                                <textarea id="bf-special" rows="3"
+                                    placeholder="Early check-in, extra pillows, etc."></textarea>
+                            </div>
+                            <div class="booking-summary" id="bookingSummary" style="display:none">
+                                <h4>Booking Summary</h4>
+                                <div class="bs-row"><span>Room</span><span id="bs-room">—</span></div>
+                                <div class="bs-row"><span>Check-In</span><span id="bs-checkin">—</span></div>
+                                <div class="bs-row"><span>Check-Out</span><span id="bs-checkout">—</span></div>
+                                <div class="bs-row"><span>Nights</span><span id="bs-nights">—</span></div>
+                                <div class="bs-row total"><span>Total Amount</span><span id="bs-total">—</span></div>
+                            </div>
+                            <button type="submit" class="btn-gold full-btn">Confirm Booking 🎉</button>
+                            <div id="bookingFormMsg" class="form-feedback"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div class="dash-tab" id="dash-profile">
+                    <div class="dash-header">
+                        <h2>My Profile</h2>
+                        <p>Manage your personal information</p>
+                    </div>
+                    <form class="profile-form" id="profileForm" onsubmit="updateProfile(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="pf-name" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="pf-email" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="pf-phone" placeholder="+91 98765 43210" />
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="pf-address" placeholder="Your address" />
+                        </div>
+                        <button type="submit" class="btn-gold">Update Profile</button>
+                        <div id="profileMsg" class="form-feedback"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ MODALS ═══════ -->
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal glass-modal">
+            <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+            <div class="modal-icon">🔐</div>
+            <h2 class="modal-title">Welcome Back</h2>
+            <p class="modal-sub">Sign in to access your dashboard</p>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="poonam@user.com" required />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="pw-wrap">
+                        <input type="password" id="loginPassword" placeholder="••••••••" required />
+                        <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)">👁</button>
+                    </div>
+                </div>
+                <div class="demo-creds">
+                    <span>Demo: <strong>poonam@user.com</strong> / <strong>1234</strong></span>
+                </div>
+                <button type="submit" class="btn-gold full-btn" id="loginBtn">Sign In</button>
+                <div id="loginMsg" class="form-feedback"></div>
+            </form>
+            <p class="modal-switch">Don't have an account? <a href="#"
+                    onclick="switchModal('loginModal','registerModal')">Register here</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal glass-modal">
+            <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+            <div class="modal-icon">✨</div>
+            <h2 class="modal-title">Create Account</h2>
+            <p class="modal-sub">Join LuxeStay for an exclusive experience</p>
+            <form onsubmit="register(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="Your full name" required />
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="regPhone" placeholder="+91 98765 43210" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="pw-wrap">
+                        <input type="password" id="regPassword" placeholder="••••••••" required />
+                        <button type="button" class="pw-toggle" onclick="togglePw('regPassword', this)">👁</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-gold full-btn" id="registerBtn">Create Account</button>
+                <div id="registerMsg" class="form-feedback"></div>
+            </form>
+            <p class="modal-switch">Already a member? <a href="#"
+                    onclick="switchModal('registerModal','loginModal')">Sign in here</a></p>
+        </div>
+    </div>
+
+    <!-- Room Detail Modal -->
+    <div class="modal-overlay" id="roomModal">
+        <div class="modal room-detail-modal">
+            <button class="modal-close" onclick="closeModal('roomModal')">✕</button>
+            <div id="roomModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ══════════════════ FOOTER ══════════════════ -->
+    <footer id="hotel-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo"><span class="logo-icon">✦</span> LuxeStay</div>
+                <p>Where luxury meets comfort. Creating unforgettable memories for every guest, every stay.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📸</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">💼</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="fl-col">
+                    <h4>Quick Links</h4>
+                    <a href="#" onclick="showSection('home')">Home</a>
+                    <a href="#" onclick="showSection('rooms')">Rooms & Suites</a>
+                    <a href="#" onclick="showSection('services')">Services</a>
+                    <a href="#" onclick="showSection('gallery')">Gallery</a>
+                    <a href="#" onclick="showSection('contact')">Contact</a>
+                </div>
+                <div class="fl-col">
+                    <h4>Rooms</h4>
+                    <a href="#">Standard Room</a>
+                    <a href="#">Deluxe Room</a>
+                    <a href="#">Suite Room</a>
+                    <a href="#">Family Room</a>
+                </div>
+                <div class="fl-col">
+                    <h4>Contact</h4>
+                    <p>42 Luxury Boulevard<br />Bangalore 560038</p>
+                    <p>+91 80 4567 8900</p>
+                    <p>info@luxestay.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 LuxeStay. All Rights Reserved.</p>
+            <p>Developed By Poonam Ganachari.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

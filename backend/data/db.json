@@ -1,0 +1,293 @@
+{
+  "users": [
+    {
+      "id": "user-001",
+      "name": "Poonam Ganachari",
+      "email": "poonam@user.com",
+      "password": "1234",
+      "role": "guest",
+      "phone": "+91 98765 43210",
+      "address": "Bangalore, Karnataka, India",
+      "avatar": "",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "admin-001",
+      "name": "Admin User",
+      "email": "poonam@admin.com",
+      "password": "1234",
+      "role": "admin",
+      "phone": "+91 87654 32109",
+      "address": "Hotel HQ, Bangalore",
+      "avatar": "",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room-001",
+      "type": "Standard Room",
+      "number": "101",
+      "floor": 1,
+      "price": 3500,
+      "capacity": 2,
+      "size": "28 sqm",
+      "bedType": "Queen Bed",
+      "status": "available",
+      "rating": 4.5,
+      "reviewCount": 120,
+      "image": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
+      "description": "A cozy and comfortable room with modern amenities, perfect for solo travelers or couples looking for a relaxing stay.",
+      "amenities": [
+        "Free WiFi",
+        "Air Conditioning",
+        "Flat-screen TV",
+        "Mini Fridge",
+        "Room Service",
+        "24/7 Support"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "room-002",
+      "type": "Deluxe Room",
+      "number": "201",
+      "floor": 2,
+      "price": 6500,
+      "capacity": 2,
+      "size": "42 sqm",
+      "bedType": "King Bed",
+      "status": "available",
+      "rating": 4.7,
+      "reviewCount": 98,
+      "image": "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
+      "description": "Experience luxury in our Deluxe Room featuring stunning city views, premium furnishings, and exclusive amenities.",
+      "amenities": [
+        "Free WiFi",
+        "Air Conditioning",
+        "Smart TV",
+        "Mini Bar",
+        "Jacuzzi",
+        "Balcony",
+        "Butler Service",
+        "Premium Toiletries"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "room-003",
+      "type": "Suite Room",
+      "number": "301",
+      "floor": 3,
+      "price": 12000,
+      "capacity": 4,
+      "size": "75 sqm",
+      "bedType": "2 King Beds",
+      "status": "available",
+      "rating": 4.9,
+      "reviewCount": 67,
+      "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80",
+      "description": "Our premium suite offers an unparalleled luxury experience with separate living areas, panoramic views, and world-class service.",
+      "amenities": [
+        "Free WiFi",
+        "Climate Control",
+        "Home Theater",
+        "Full Bar",
+        "Private Jacuzzi",
+        "Living Room",
+        "Personal Butler",
+        "Airport Transfer",
+        "Concierge Service"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "room-004",
+      "type": "Family Room",
+      "number": "401",
+      "floor": 4,
+      "price": 8500,
+      "capacity": 6,
+      "size": "60 sqm",
+      "bedType": "2 Queen Beds",
+      "status": "available",
+      "rating": 4.6,
+      "reviewCount": 85,
+      "image": "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&q=80",
+      "description": "Spacious family room designed for the whole family, with ample space, child-friendly amenities and entertainment options.",
+      "amenities": [
+        "Free WiFi",
+        "Air Conditioning",
+        "Smart TV",
+        "Kitchen",
+        "Kids Play Area",
+        "Extra Beds",
+        "Family Dining",
+        "Board Games"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "room-005",
+      "type": "Standard Room",
+      "number": "102",
+      "floor": 1,
+      "price": 3500,
+      "capacity": 2,
+      "size": "28 sqm",
+      "bedType": "Twin Beds",
+      "status": "available",
+      "rating": 4.3,
+      "reviewCount": 55,
+      "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
+      "description": "A well-appointed standard room with twin beds, ideal for colleagues or friends traveling together.",
+      "amenities": [
+        "Free WiFi",
+        "Air Conditioning",
+        "Flat-screen TV",
+        "Mini Fridge",
+        "Room Service"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "room-006",
+      "type": "Deluxe Room",
+      "number": "202",
+      "floor": 2,
+      "price": 7000,
+      "capacity": 2,
+      "size": "45 sqm",
+      "bedType": "King Bed",
+      "status": "occupied",
+      "rating": 4.8,
+      "reviewCount": 72,
+      "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80",
+      "description": "This premium Deluxe Room features garden views, a plush king-size bed, and sophisticated décor for a memorable stay.",
+      "amenities": [
+        "Free WiFi",
+        "Air Conditioning",
+        "Smart TV",
+        "Mini Bar",
+        "Soaking Tub",
+        "Garden View",
+        "Premium Toiletries"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "booking-001",
+      "userId": "user-001",
+      "roomId": "room-002",
+      "guestName": "Poonam Ganachari",
+      "guestEmail": "poonam@user.com",
+      "guestPhone": "+91 98765 43210",
+      "checkIn": "2026-03-10",
+      "checkOut": "2026-03-13",
+      "guests": 2,
+      "nights": 3,
+      "totalAmount": 19500,
+      "status": "completed",
+      "specialRequests": "Early check-in if possible",
+      "createdAt": "2026-03-01T10:00:00.000Z",
+      "updatedAt": "2026-03-05T07:09:31.400Z"
+    },
+    {
+      "id": "booking-002",
+      "userId": "user-001",
+      "roomId": "room-001",
+      "guestName": "Poonam Ganachari",
+      "guestEmail": "poonam@user.com",
+      "guestPhone": "+91 98765 43210",
+      "checkIn": "2026-02-15",
+      "checkOut": "2026-02-17",
+      "guests": 1,
+      "nights": 2,
+      "totalAmount": 7000,
+      "status": "completed",
+      "specialRequests": "",
+      "createdAt": "2026-02-10T10:00:00.000Z"
+    },
+    {
+      "id": "booking-1772694588742",
+      "userId": "user-001",
+      "roomId": "room-002",
+      "guestName": "Poonam Ganachari",
+      "guestEmail": "poonam@user.com",
+      "guestPhone": "+91 98765 43210",
+      "checkIn": "2026-03-05",
+      "checkOut": "2026-03-06",
+      "guests": 2,
+      "nights": 1,
+      "totalAmount": 6500,
+      "status": "completed",
+      "specialRequests": "",
+      "createdAt": "2026-03-05T07:09:48.742Z",
+      "updatedAt": "2026-03-05T07:13:36.100Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-001",
+      "name": "Rahul Sharma",
+      "email": "rahul@example.com",
+      "subject": "Room Availability Query",
+      "message": "Hello, I would like to know if Suite Rooms are available for the last week of March 2026.",
+      "status": "resolved",
+      "reply": "",
+      "createdAt": "2026-03-04T14:30:00.000Z",
+      "updatedAt": "2026-03-05T07:13:29.948Z"
+    },
+    {
+      "id": "msg-1772694774630",
+      "name": "Prathamesh Giri",
+      "email": "prathameshgiri8607@gmail.com",
+      "subject": "Room Availability Query",
+      "message": "test\n",
+      "status": "resolved",
+      "reply": "",
+      "createdAt": "2026-03-05T07:12:54.630Z",
+      "updatedAt": "2026-03-05T07:13:18.979Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-001",
+      "userId": "user-001",
+      "guestName": "Prathamesh Giri",
+      "rating": 5,
+      "comment": "Absolutely stunning property! The staff was incredibly welcoming, and the room exceeded all expectations. The breakfast spread was diverse and delicious. Will definitely be returning!",
+      "avatar": "https://prathameshgiri.in/assets/hero.img.jpeg",
+      "createdAt": "2026-02-20T00:00:00.000Z"
+    },
+    {
+      "id": "review-002",
+      "userId": "guest-002",
+      "guestName": "Arjun Mehta",
+      "rating": 5,
+      "comment": "The Suite Room was magnificent. Panoramic views, impeccable service, and a spa that rejuvenated my soul. This is what luxury truly feels like.",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",
+      "createdAt": "2026-02-15T00:00:00.000Z"
+    },
+    {
+      "id": "review-003",
+      "userId": "guest-003",
+      "guestName": "Priya Nair",
+      "rating": 4,
+      "comment": "A wonderful family stay! The kids loved the pool, and we appreciated the spacious family room. The restaurant cuisine was top-notch. Highly recommend for families.",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80",
+      "createdAt": "2026-02-10T00:00:00.000Z"
+    },
+    {
+      "id": "review-004",
+      "userId": "guest-004",
+      "guestName": "Vikram Singh",
+      "rating": 5,
+      "comment": "Business trip turned into a luxury vacation. The concierge service went above and beyond. The Deluxe Room was pristine and the city views at night were breathtaking.",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80",
+      "createdAt": "2026-02-05T00:00:00.000Z"
+    }
+  ]
+}
